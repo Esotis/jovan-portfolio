@@ -1,0 +1,30 @@
+/* experience */
+.accordion ol { display: grid; gap: 1rem; margin-top: 1.25rem; }
+
+.thumb-ico { width: 60px; height: 42px; display: grid; place-items: center; border-radius: 6px; background: var(--tag); color: #e5493a; font-size: 1.4rem; }
+
+.acc-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+
+.acc-item.open { border-color: var(--accent); box-shadow: 0 0 24px var(--glow); }
+
+.acc-body { overflow: hidden; }
+
+.acc-inner { padding: 0 1.4rem 1.4rem; }
+
+.acc-head { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 1rem 1.2rem; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.acc-title { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+.acc-title strong { font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.acc-org { color: var(--ink); opacity: .9; overflow-wrap: anywhere; }
+.acc-meta { color: var(--muted); font-size: .9rem; } .acc-meta time { color: var(--accent); font-weight: 600; }
+.acc-chev { flex: none; margin-left: auto; display: grid; color: var(--accent); }
+.org-logo { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.org-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.org-logo.initials { border: 0; color: #fff; font-weight: 800; font-size: 1.4rem; letter-spacing: .02em; background: linear-gradient(135deg, hsl(var(--h) 72% 48%), hsl(calc(var(--h) + 40) 72% 36%)); }
+@media (max-width: 560px) { .acc-head { gap: .8rem; padding: .85rem; } .org-logo { width: 52px; height: 52px; border-radius: 12px; font-size: 1.05rem; } .acc-title strong { font-size: 1rem; } .acc-meta { font-size: .82rem; } }
+
+/* tombol tautan (artikel jurnal) */
+a.thumb { text-decoration: none; }
+.thumb-ico.link { color: var(--accent); }
+.thumb-group { display: inline-flex; align-items: center; gap: .4rem; }
+.thumb-dl { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--tag); color: var(--accent); transition: border-color .2s, transform .2s; }
+.thumb-dl:hover { border-color: var(--accent); transform: translateY(-3px); }

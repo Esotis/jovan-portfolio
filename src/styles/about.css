@@ -1,0 +1,48 @@
+/* about */
+.about { display: grid; gap: 1rem; max-width: 46rem; font-size: 1.05rem; }
+
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: center; margin-top: 2rem; }
+
+.about { display: grid; gap: 1rem; font-size: 1.04rem; }
+
+.tilt-wrap { perspective: 900px; max-width: 380px; margin-inline: auto; }
+
+.tilt { position: relative; aspect-ratio: 4/5; }
+
+.tilt img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 22px; box-shadow: var(--shadow); }
+
+.tilt-back { position: absolute; inset: 0; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+
+.tilt-back.b1 { transform: translate3d(18px, 18px, 10px); }
+
+.tilt-back.b2 { transform: translate3d(36px, 36px, -10px); opacity: .6; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; margin: .5rem 0; }
+
+.stats dt { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+
+.stats dd { margin: 0; font-size: .82rem; color: var(--muted); }
+
+.marquees { display: grid; gap: 1rem; margin-top: 3rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+.marquee { display: flex; width: max-content; animation: slide 34s linear infinite; }
+
+.marquee.reverse { animation-direction: reverse; }
+
+.marquees:hover .marquee { animation-play-state: paused; }
+
+.marquee-row { display: flex; gap: 2.5rem; padding-right: 2.5rem; }
+
+.marquee-row li { display: grid; justify-items: center; gap: .4rem; font-size: .75rem; color: var(--muted); min-width: 70px; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+
+.about-grid > *, .hero-grid > *, .contact > *, .flag > * { min-width: 0; }
+
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.stats dd { overflow-wrap: anywhere; }
+
+@media (max-width: 560px) { .stats dt { font-size: 1.45rem; } .stats dd { font-size: .74rem; } }

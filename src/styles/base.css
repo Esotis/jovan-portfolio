@@ -1,0 +1,46 @@
+/* base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 12px); }
+
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); transition: background .5s,color .4s; line-height: 1.65; font-size: 1rem; -webkit-font-smoothing: antialiased; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.container { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0 0; }
+
+.section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -.02em; line-height: 1.2; }
+
+.intro { color: var(--muted); margin-top: .5rem; max-width: 40rem; }
+
+.section .container > :nth-child(n+2):not(.intro) { margin-top: 1.75rem; }
+
+.section .container > .intro + * { margin-top: 1.75rem; }
+
+h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.01em; }
+
+body { overflow-x: clip; }
+
+.shift-text, .shift-pill { background: var(--grad); background-size: 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hue 7s linear infinite; will-change: filter; }
+
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+
+.shift-pill { background: var(--grad); background-size: 100% 100%; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent-ink); }
+
+.section .container > .tabs, .toolbar { margin-top: 1.5rem; }
+
+.title-wave { display: block; margin-top: .35rem; }
+
+html, body { overflow-x: clip; max-width: 100%; }

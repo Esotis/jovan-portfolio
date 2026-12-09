@@ -1,0 +1,17 @@
+/* motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav ul, .nav ul li, .burger i, .nav-backdrop, .marquee, .ring, .ring::before, .ring-photo, .shift-text, .shift-pill, .progress, .caret, .field::before, .float-ico, .orbit-ring, .orb-in, .scroll-cue span { animation: none !important; }
+}
+
+/* section di luar layar: animasi CSS dijeda (diatur oleh usePauseOffscreen) */
+[data-paused] .marquee, [data-paused] .orbit-ring, [data-paused] .orb-in, [data-paused] .float-ico, [data-paused] .shift-text, [data-paused] .shift-pill, [data-paused] .ring, [data-paused] .ring::before, [data-paused] .ring-photo, [data-paused] .scroll-cue span, [data-paused] .caret, [data-paused] .field::before { animation-play-state: paused !important; }
+
+/* mode hemat otomatis (diatur skrip di layout.tsx): animasi yang digambar ulang tiap frame dimatikan */
+[data-lite] .ring, [data-lite] .ring::before, [data-lite] .ring-photo, [data-lite] .shift-text, [data-lite] .shift-pill, [data-lite] .progress, [data-lite] .shaft, [data-lite] .float-ico, [data-lite] .orbit-ring, [data-lite] .orb-in, [data-lite] .marquee { animation: none !important; }
+
+/* intro dilewati (kunjungan ulang / mode hemat / reduced motion): loader tidak ditampilkan sama sekali */
+[data-skip] .loader { display: none; }
+
+/* mode hemat: hanya glow lembut dari atas yang dipertahankan; lapisan sinar layar penuh dilewati (biaya terbesar yang terukur) */
+[data-lite] .sea-shafts { display: none; }

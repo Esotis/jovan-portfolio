@@ -1,0 +1,10 @@
+/* tokens */
+:root:not([data-theme]), [data-theme="dark"] { --bg:#04121f; --surface:rgb(10 32 52 / .86); --ink:#e8f4fb; --muted:#a9c6d8; --line:rgb(120 190 230 / .18); --accent:#35d0ff; --accent2:#ff7a59; --accent-ink:#04121f; --tag:rgb(53 208 255 / .12); --glow:rgb(53 208 255 / .35); --wave:rgb(20 90 140 / .35); --grad:linear-gradient(120deg,#35d0ff,#7cf5c3,#b69cff,#ff7a59,#35d0ff); }
+
+[data-theme="light"] { --bg:#e9f7fc; --surface:rgb(255 255 255 / .9); --ink:#08283d; --muted:#1f3f50; --line:rgb(8 80 120 / .16); --accent:#0a6cff; --accent2:#e4572e; --accent-ink:#fff; --tag:rgb(10 108 255 / .09); --glow:rgb(10 108 255 / .25); --wave:rgb(80 170 220 / .35); --grad:linear-gradient(120deg,#0a6cff,#00a99d,#7a4dff,#e4572e,#0a6cff); }
+
+:root { --font:var(--font-jakarta),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --radius:16px; --header:64px; --shadow:0 10px 30px rgb(0 20 40 / .18); }
+
+/* warna laut dalam (latar) dan permukaan halaman detail */
+:root:not([data-theme]), [data-theme="dark"] { --sea-top:#04202f; --sea-mid:#02101a; --sea-deep:#010509; --sun:rgb(120 200 230 / .2); --ray:rgb(150 220 245 / .3); --ray2:rgb(180 232 250 / .2); --surface-strong:rgb(6 22 36 / .88); }
+[data-theme="light"] { --sea-top:#cdeff7; --sea-mid:#8fd0e2; --sea-deep:#5db4d0; --sun:rgb(255 255 255 / .7); --ray:rgb(255 255 255 / .55); --ray2:rgb(255 255 255 / .4); --surface-strong:rgb(255 255 255 / .88); }

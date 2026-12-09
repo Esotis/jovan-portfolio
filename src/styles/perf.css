@@ -1,0 +1,2 @@
+/* perf: section di bawah layar dilewati layout/paint sampai mendekati viewport (ukuran perkiraan, lalu diingat browser) */
+.section { content-visibility: auto; contain-intrinsic-size: auto 900px; }

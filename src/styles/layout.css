@@ -1,0 +1,103 @@
+/* layout */
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: .5rem 1rem; z-index: 100; }
+
+.skip:focus { left: 8px; }
+
+.header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
+
+.nav { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.logo { font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+
+.logo:hover { text-decoration: none; }
+
+.nav ul { display: flex; gap: .25rem; }
+
+.nav ul a { display: block; padding: .4rem .7rem; border-radius: 8px; color: var(--muted); font-weight: 500; font-size: .92rem; }
+
+.nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+.nav ul a[aria-current] { color: var(--ink); background: var(--tag); }
+
+.nav .menu-btn { display: none; }
+
+@media (max-width: 860px) {
+  .nav .menu-btn { display: grid; }
+  .nav ul { position: absolute; top: var(--header); left: 0; right: 0; z-index: 2; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1rem; display: flex; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .25s ease, transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .3s; }
+  .nav ul.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .25s ease, transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+  .nav ul li { opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .25s ease; }
+  .nav ul.open li { opacity: 1; transform: none; transition: opacity .3s ease calc(var(--i) * 45ms + 80ms), transform .35s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 45ms + 80ms); }
+  .nav-backdrop { display: block; position: absolute; top: var(--header); left: 0; width: 100%; height: calc(100vh - var(--header)); background: transparent; visibility: hidden; } /* area klik di luar menu (tanpa lapisan gelap = tanpa biaya render) */
+  .nav-backdrop.open { visibility: visible; }
+}
+
+.footer { margin-top: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+
+.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+main, .footer { position: relative; z-index: 1; }
+
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200; transform-origin: 0 50%; background: var(--grad); background-size: 100% 100%; animation: hue 6s linear infinite; will-change: transform, filter; }
+
+.loader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; }
+
+.curtain { position: absolute; left: 0; right: 0; height: 50.5%; background: #04121f; }
+
+.curtain.top { top: 0; }
+
+.curtain.bottom { bottom: 0; }
+
+.loader-core { position: relative; text-align: center; color: #8fb0c4; }
+
+.loader-core p { margin-top: .5rem; font-weight: 500; }
+
+.header { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+
+.logo { font-size: 1.15rem; }
+
+.nav ul a { position: relative; }
+
+.nav ul a::after { content: ""; position: absolute; left: .7rem; right: .7rem; bottom: .15rem; height: 2px; background: var(--grad); background-size: 100% 100%; transform: scaleX(0); transition: transform .3s; }
+
+.nav ul a:hover::after, .nav ul a[aria-current]::after { transform: scaleX(1); animation: hue 5s linear infinite; }
+
+.nav ul a[aria-current] { background: none; }
+
+.nav-actions { display: flex; align-items: center; gap: .25rem; }
+
+.to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 24px var(--glow); }
+
+.cursor-glow { position: fixed; top: 0; left: 0; width: 320px; height: 320px; border-radius: 50%; z-index: 2; pointer-events: none; background: radial-gradient(circle, var(--glow), transparent 65%); opacity: .6; }
+
+[data-theme="light"] .cursor-glow { opacity: .45; }
+
+.gauge { position: fixed; right: 14px; top: 22%; bottom: 22%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: .68rem; color: var(--muted); pointer-events: none; }
+
+.gauge-line { position: relative; flex: 1; width: 2px; background: var(--line); border-radius: 2px; }
+
+.gauge-dot { position: absolute; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--glow); }
+
+.gauge-dot b { position: absolute; right: 20px; top: -3px; white-space: nowrap; color: var(--ink); font-weight: 700; }
+
+@media (max-width: 1100px) { .gauge { display: none; } }
+
+.foot-social { display: flex; gap: .75rem; font-size: 1.15rem; }
+
+.foot-social a { color: var(--muted); }
+
+.foot-social a:hover { color: var(--accent); }
+
+[data-theme="light"] .footer a { color: #064a9e; }
+
+.gauge-dot { top: 0; }
+.cursor-glow { will-change: transform; }
+
+@media (min-width: 861px) { .nav-backdrop { display: none; } }
+/* ikon hamburger: tiga garis berubah menjadi X (hanya transform/opacity) */
+.menu-btn { transition: background .2s, transform .15s; } .menu-btn:hover { background: var(--tag); } .menu-btn:active { transform: scale(.9); }
+.burger { position: relative; display: block; width: 20px; height: 14px; }
+.burger i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s cubic-bezier(.2, .7, .2, 1), opacity .2s ease; }
+.burger i:nth-child(1) { top: 0; } .burger i:nth-child(2) { top: 6px; } .burger i:nth-child(3) { top: 12px; }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }

@@ -1,0 +1,30 @@
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+
+.contact-list { display: grid; gap: 1rem; }
+
+.contact-list li { display: flex; gap: .75rem; align-items: center; }
+
+.contact-list a { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+
+.form { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+
+.form label { display: grid; gap: .35rem; font-weight: 500; font-size: .92rem; }
+
+.form input, .form textarea { font: inherit; padding: .65rem .8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); transition: background .5s,color .4s; }
+
+.form .btn { justify-self: start; }
+
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+
+.field { position: relative; display: block; border-radius: 10px; padding: 2px; background: var(--line); overflow: hidden; z-index: 0; }
+
+.field::before { content: ""; position: absolute; inset: -150%; background: conic-gradient(from 0deg, transparent 0 60%, var(--accent), var(--accent2), transparent); opacity: 0; animation: spin-field 3s linear infinite; z-index: -1; transition: opacity .3s; }
+
+.field:focus-within::before, .field:hover::before { opacity: 1; }
+
+@keyframes spin-field { to { transform: rotate(360deg); } }
+
+.field input, .field textarea { width: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+.field :focus-visible { outline: none; }

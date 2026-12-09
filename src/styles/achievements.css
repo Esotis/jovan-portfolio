@@ -1,0 +1,16 @@
+/* achievements */
+.award { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transform-style: preserve-3d; }
+
+.award.gold .award-top { background: linear-gradient(135deg, #f7b733, #fc4a1a); }
+
+.award.blue .award-top { background: linear-gradient(135deg, #0a6cff, #00c6ff); }
+
+.badge { position: absolute; top: .7rem; left: .7rem; display: inline-flex; gap: .35rem; align-items: center; padding: .2rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); font-size: .78rem; font-weight: 600; }
+
+.award-top { position: relative; height: 150px; display: grid; place-items: center; color: #fff; overflow: hidden; }
+
+.award-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+
+/* View + Download berdampingan; Download adalah tautan biasa (tetap bisa diklik walau JavaScript/jaringan lambat) */
+.award-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: 1rem; } /* margin-top:auto = tombol menempel di dasar kartu, sejajar antar kartu */
+.award-actions .btn { margin-top: 0; }

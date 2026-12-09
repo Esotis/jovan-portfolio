@@ -1,0 +1,64 @@
+/* hero */
+.hero { padding: clamp(3rem, 8vw, 6rem) 0 2rem; min-height: calc(100vh - var(--header)); display: grid; align-items: center; }
+
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+
+.hero h1 { font-size: clamp(2.2rem, 5.6vw, 3.8rem); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; min-height: 2.3em; }
+
+.typed { color: var(--ink); }
+
+.caret { display: inline-block; width: 3px; height: .95em; margin-left: 4px; background: var(--accent); vertical-align: -.1em; animation: blink .8s steps(1) infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-role { margin-top: .75rem; font-weight: 600; color: var(--accent); }
+
+.hero-sum { margin-top: .75rem; color: var(--muted); max-width: 34rem; font-size: 1.08rem; }
+
+.socials { display: flex; gap: .5rem; margin-top: 1.5rem; }
+
+.socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); transition: .25s; }
+
+.socials a:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-4px) rotate(8deg); text-decoration: none; }
+
+.ring { position: relative; width: min(100%, 400px); aspect-ratio: 1; justify-self: center; border-radius: 50%; padding: 8px; background: conic-gradient(from var(--a, 0deg), var(--accent), #7cf5c3, #b69cff, var(--accent2), var(--accent)); animation: spin 5s linear infinite; box-shadow: 0 0 60px var(--glow); }
+
+
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
+.ring img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 50%; border: 6px solid var(--bg); }
+
+@media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-sum { margin-inline: auto; } .cta, .socials { justify-content: center; } .ring { order: -1; width: 250px; } }
+
+.ring-wrap { position: relative; width: min(100%, 400px); justify-self: center; }
+
+.ring-wrap .ring { width: 100%; }
+
+.float-ico { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 24px var(--glow); animation: floaty 6s ease-in-out infinite; }
+
+@keyframes floaty { 50% { transform: translateY(-14px) rotate(6deg); } }
+
+.scroll-cue { position: absolute; bottom: 5.5rem; left: 50%; width: 26px; height: 42px; margin-left: -13px; border: 2px solid var(--muted); border-radius: 14px; display: block; }
+
+.scroll-cue span { position: absolute; top: 7px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: cue 1.6s ease-in-out infinite; }
+
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+
+.hero { position: relative; }
+
+@media (max-width: 800px) { .scroll-cue { display: none; } .ring-wrap { width: 250px; order: -1; } .float-ico { width: 40px; height: 40px; } }
+
+/* foto: bentuk bermorfosis; warna asli dipertahankan, hanya diredam dan diberi cahaya dari atas */
+.ring { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation: spin 5s linear infinite, morph 8s ease-in-out infinite 1s; }
+.ring-photo { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; isolation: isolate; border: 6px solid var(--bg); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation: morph 8s ease-in-out infinite 1s; }
+.ring img { border: 0; border-radius: 0; filter: saturate(.6) contrast(1.08) brightness(.85); transition: filter .5s; }
+.ring-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, rgb(170 225 250 / .28), transparent 60%), radial-gradient(75% 75% at 50% 42%, transparent 35%, rgb(1 8 16 / .8) 100%); transition: opacity .5s; }
+.ring-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(160deg, rgb(8 90 130 / .55), rgb(2 20 40 / .75)); mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(60% 45% at 50% 55%, transparent 55%, #000 100%); mask-image: radial-gradient(60% 45% at 50% 55%, transparent 55%, #000 100%); transition: opacity .5s; }
+.ring:hover img { filter: saturate(.95) contrast(1.04) brightness(1); } .ring:hover .ring-photo::after, .ring:hover .ring-photo::before { opacity: .45; }
+@keyframes morph { 0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } 50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; } }
+
+[data-theme="light"] .hero-role { color: #064a9e; }
+
+/* gradien cincin: elemen 2x ukuran diputar dengan transform (sebelumnya menganimasikan sudut gradien = repaint tiap frame) */
+.ring { background: none; overflow: hidden; isolation: isolate; animation: morph 8s ease-in-out infinite 1s; }
+.ring::before { content: ""; position: absolute; inset: -50%; z-index: -1; background: conic-gradient(var(--accent), #7cf5c3, #b69cff, var(--accent2), var(--accent)); animation: ring-spin 5s linear infinite; will-change: transform; }
